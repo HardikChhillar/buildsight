@@ -9,9 +9,13 @@ Construction takeoff from drawings: upload a PDF, calibrate the scale, measure, 
 - Two earlier prototypes are kept: rate matching (`backup_main.py`) and PDF measuring (`main.py`)
 
 ## Run
+    python3.11 -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
     cp .env.example .env
-    uvicorn buildsight_main:app --reload --port 8000
+    uvicorn buildsight_main:app --port 8000      # then open http://127.0.0.1:8000/docs
+
+## Use it
+There is no web page yet; use `/docs`: create a project, upload a PDF, set the calibration from two points and a known length, add `line` or `rectangle` measurements, then create a BOQ draft.
 
 ## Why this stack
 | Choice | Reason |
@@ -21,6 +25,12 @@ Construction takeoff from drawings: upload a PDF, calibrate the scale, measure, 
 | Sentence Transformers + FAISS | Matches item descriptions by meaning |
 
 ## Status
-An early version. Its tests were not run for this release.
+`pytest tests` checks the main flow and error cases.
+
+## Limitations
+- No web interface for `buildsight_main.py`, so there are no screenshots.
+- Suggestions come from matching text in the PDF. Nothing is recognised from the drawn lines.
+- Any file can be stored as a document; only PDFs can be viewed and measured.
+- No sign-in. Run it on your own computer only.
 
 Details: [docs/DETAILS.md](docs/DETAILS.md) and [ARCHITECTURE.md](ARCHITECTURE.md)
