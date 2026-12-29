@@ -33,10 +33,10 @@ def test_upload_calibrate_measure(client):
     assert m.status_code == 201, m.text
 
 
-def test_non_pdf_is_stored_but_has_no_pages(client):
+def test_broken_pdf_is_stored_but_cannot_be_opened(client):
     doc = upload(client, project(client), b"not a pdf").json()["id"]
     r = client.get(f"/documents/{doc}/pages")
-    assert r.status_code == 415 and r.json()["detail"]
+    assert r.status_code == 422 and r.json()["detail"]
 
 
 def test_empty_project_name_is_refused(client):
